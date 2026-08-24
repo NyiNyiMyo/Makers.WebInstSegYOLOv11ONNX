@@ -15,7 +15,7 @@ const App = () => {
   const canvasRef = useRef(null);
 
   // configs
-  const modelName = "yolo11n-seg.onnx"; //"yolov8n-seg.onnx";
+  const modelName = "sisv8-3.onnx"; //"yolov8n-seg.onnx";
   const modelInputShape = [1, 3, 640, 640];
   const topk = 100;
   const iouThreshold = 0.45;
@@ -28,7 +28,7 @@ const App = () => {
     // create session
     const arrBufNet = await download(
       `${baseModelURL}/${modelName}`, // url
-      ["Loading YOLOv8 Segmentation model", setLoading] // logger
+      ["Loading model", setLoading] // logger
     );
     const yolov8 = await InferenceSession.create(arrBufNet);
     const arrBufNMS = await download(
