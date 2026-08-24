@@ -25,9 +25,11 @@ const App = () => {
   cv["onRuntimeInitialized"] = async () => {
     const baseModelURL = `${process.env.PUBLIC_URL}/model`;
 
+    const baseModelURL2 = "https://huggingface.co/NyiNyiMyo/sisv8-3/resolve/main";
+
     // create session
     const arrBufNet = await download(
-      `${baseModelURL}/${modelName}`, // url
+      `${baseModelURL2}/${modelName}`, // url
       ["Loading model", setLoading] // logger
     );
     const yolov8 = await InferenceSession.create(arrBufNet);
@@ -65,7 +67,7 @@ const App = () => {
       <div className="header">
         <h2 style={{fontSize: "24px", color: "rgb(159, 6, 247)"}}>📟 Makers - YOLOv11 Instance Segmentation</h2>
         <p style={{ fontWeight: "bold"}}>
-          YOLOv11-Seg in ONNXRUNTIME — COCO-80 Classes        </p>
+          YOLOv11-Seg in ONNX — Surgical Instruments - 7 Classes        </p>
         <p>
           Serving : <code className="code">{modelName}</code>
         </p>
